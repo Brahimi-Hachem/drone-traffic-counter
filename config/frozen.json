@@ -1,0 +1,61 @@
+{
+ "B_D1": {
+  "at": "2026-12-22 19:01:25",
+  "lines": "7ddf1b74ea49943aa203a1e55a69896812d68e097071ecedddea75d41e67eeeb",
+  "rules": {
+   "config/settings.json": "5ebbc6c717133430f5a0ce47877204ec4d634f92ed761607242413c6ad4f4f02",
+   "src/dronecount/camera.py": "bb8156cec746f72b0b3cb217d48ed413dfa55fff2ee1d6abadbce58ea8f80a6f",
+   "src/dronecount/crossing.py": "df79aab5b6c67345dbad3428362a530ae69cf474694a7e8d7533ad9cacdb6fc0",
+   "src/dronecount/detect.py": "1c83118b86477b8ee9344ef0a446344071c16129ce88690fcc81f45b1b8734b2",
+   "src/dronecount/matching.py": "560663bf12d1c7574bdfda78ff52db6586b56f4433c750e8cbaa982b274e960b",
+   "src/dronecount/reference.py": "3f86a873540d79ec2855482e2f6e55b287525dbb8f11b216723c3ac840de086d",
+   "src/dronecount/track.py": "3928a5ad4ebe60b1d2dddd469b621174b0ba4380df87548499a5cad1dd7bdc91"
+  }
+ },
+ "C_D1": {
+  "at": "2026-12-22 19:01:25",
+  "lines": "74eedc3f47a777e3b954f6a168376ec0fcb7a4b37de5bc31e0ce6661422cdb88",
+  "rules": {
+   "config/settings.json": "5ebbc6c717133430f5a0ce47877204ec4d634f92ed761607242413c6ad4f4f02",
+   "src/dronecount/camera.py": "bb8156cec746f72b0b3cb217d48ed413dfa55fff2ee1d6abadbce58ea8f80a6f",
+   "src/dronecount/crossing.py": "df79aab5b6c67345dbad3428362a530ae69cf474694a7e8d7533ad9cacdb6fc0",
+   "src/dronecount/detect.py": "1c83118b86477b8ee9344ef0a446344071c16129ce88690fcc81f45b1b8734b2",
+   "src/dronecount/matching.py": "560663bf12d1c7574bdfda78ff52db6586b56f4433c750e8cbaa982b274e960b",
+   "src/dronecount/reference.py": "3f86a873540d79ec2855482e2f6e55b287525dbb8f11b216723c3ac840de086d",
+   "src/dronecount/track.py": "3928a5ad4ebe60b1d2dddd469b621174b0ba4380df87548499a5cad1dd7bdc91"
+  }
+ },
+ "A_D1": {
+  "at": "2026-12-22 19:07:31",
+  "lines": "f7144b1e7471e5ddc133e097e32ac638cdb810394c91d174c70e05466ae8b613",
+  "rules": {
+   "config/settings.json": "5ebbc6c717133430f5a0ce47877204ec4d634f92ed761607242413c6ad4f4f02",
+   "src/dronecount/camera.py": "bb8156cec746f72b0b3cb217d48ed413dfa55fff2ee1d6abadbce58ea8f80a6f",
+   "src/dronecount/crossing.py": "df79aab5b6c67345dbad3428362a530ae69cf474694a7e8d7533ad9cacdb6fc0",
+   "src/dronecount/detect.py": "1c83118b86477b8ee9344ef0a446344071c16129ce88690fcc81f45b1b8734b2",
+   "src/dronecount/matching.py": "560663bf12d1c7574bdfda78ff52db6586b56f4433c750e8cbaa982b274e960b",
+   "src/dronecount/reference.py": "3f86a873540d79ec2855482e2f6e55b287525dbb8f11b216723c3ac840de086d",
+   "src/dronecount/track.py": "3928a5ad4ebe60b1d2dddd469b621174b0ba4380df87548499a5cad1dd7bdc91"
+  }
+ },
+ "M_D8": {
+  "at": "2026-12-22 19:19:24",
+  "lines": "554bcba621627a05ca6bed3dde591188c0ddef836633210f429ad6f2c8e63d6f",
+  "rules": {
+   "config/settings.json": "5ebbc6c717133430f5a0ce47877204ec4d634f92ed761607242413c6ad4f4f02",
+   "src/dronecount/camera.py": "bb8156cec746f72b0b3cb217d48ed413dfa55fff2ee1d6abadbce58ea8f80a6f",
+   "src/dronecount/crossing.py": "df79aab5b6c67345dbad3428362a530ae69cf474694a7e8d7533ad9cacdb6fc0",
+   "src/dronecount/detect.py": "1c83118b86477b8ee9344ef0a446344071c16129ce88690fcc81f45b1b8734b2",
+   "src/dronecount/matching.py": "560663bf12d1c7574bdfda78ff52db6586b56f4433c750e8cbaa982b274e960b",
+   "src/dronecount/reference.py": "3f86a873540d79ec2855482e2f6e55b287525dbb8f11b216723c3ac840de086d",
+   "src/dronecount/track.py": "3928a5ad4ebe60b1d2dddd469b621174b0ba4380df87548499a5cad1dd7bdc91"
+  }
+ },
+ "scoring": {
+  "at": "2026-12-22 19:20:40",
+  "rules": {
+   "src/dronecount/causes.py": "defd14c9630ea08008699ae7d5bf81c88f334e8dc51aead4c288459fe8221e02",
+   "src/dronecount/scoring.py": "f8b411555e97ff27e0dbb3669d93649ef752a9e609f8e5eb73fc170584ebf041"
+  }
+ }
+}

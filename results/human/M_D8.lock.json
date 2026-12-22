@@ -1,0 +1,13 @@
+{
+ "clip": "M_D8",
+ "locked_at": "2026-12-22 19:46:02",
+ "sha256": "2ada32d5b26fc3e09b8d369c9405cbeb832cdfc9be7d8e8ebc6d19ed76bacf90",
+ "video_sha256": {
+  "free_1": "4b5e91496f2aa6d9ccb8c8a047e03f309201a30fe96f8544d3c7a4659cbe1762",
+  "queue": "2725edbc9e7f1df99fa16642068e2cdfb6cb444a59000800857640d1e5bcac3f"
+ },
+ "minutes": {
+  "free_1": 2.0,
+  "queue": 1.3
+ }
+}

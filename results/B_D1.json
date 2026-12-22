@@ -1,0 +1,73 @@
+{
+ "clip": "B_D1",
+ "role": "tuning",
+ "scored_at": "2026-12-22 19:20:50",
+ "published_paths": {
+  "free_1, margin 0": {
+   "truth": 5,
+   "missed": 0,
+   "extra": 0,
+   "counted": 7,
+   "motorcycles": 2,
+   "motorcycles_missed": 0,
+   "problems": []
+  },
+  "free_1, margin 45": {
+   "truth": 5,
+   "missed": 0,
+   "extra": 0,
+   "counted": 7,
+   "motorcycles": 2,
+   "motorcycles_missed": 0,
+   "problems": []
+  },
+  "free_2, margin 0": {
+   "truth": 17,
+   "missed": 0,
+   "extra": 0,
+   "counted": 17,
+   "motorcycles": 0,
+   "motorcycles_missed": 0,
+   "problems": []
+  },
+  "free_2, margin 45": {
+   "truth": 16,
+   "missed": 1,
+   "extra": 0,
+   "counted": 15,
+   "motorcycles": 0,
+   "motorcycles_missed": 0,
+   "problems": [
+    {
+     "kind": "missed",
+     "frame": 653,
+     "along_px": 30,
+     "direction": 1,
+     "motorcycle": false,
+     "cause": "detector",
+     "why": "a box in under half of the frames after the line"
+    }
+   ]
+  },
+  "queue, margin 0": {
+   "truth": 28,
+   "missed": 0,
+   "extra": 0,
+   "counted": 28,
+   "motorcycles": 0,
+   "motorcycles_missed": 0,
+   "problems": []
+  },
+  "queue, margin 45": {
+   "truth": 28,
+   "missed": 0,
+   "extra": 0,
+   "counted": 28,
+   "motorcycles": 0,
+   "motorcycles_missed": 0,
+   "problems": []
+  }
+ },
+ "human": {},
+ "published_paths_against_human": {}
+}

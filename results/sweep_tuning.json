@@ -1,0 +1,380 @@
+[
+ {
+  "nested_limit": 1.0,
+  "start_confidence": 0.3,
+  "margin": 0,
+  "published": 1374,
+  "ours": 2023,
+  "missed": 43,
+  "extra": 692
+ },
+ {
+  "nested_limit": 1.0,
+  "start_confidence": 0.3,
+  "margin": 5,
+  "published": 1299,
+  "ours": 1603,
+  "missed": 44,
+  "extra": 348
+ },
+ {
+  "nested_limit": 1.0,
+  "start_confidence": 0.3,
+  "margin": 10,
+  "published": 1291,
+  "ours": 1542,
+  "missed": 46,
+  "extra": 297
+ },
+ {
+  "nested_limit": 1.0,
+  "start_confidence": 0.3,
+  "margin": 20,
+  "published": 1283,
+  "ours": 1381,
+  "missed": 49,
+  "extra": 147
+ },
+ {
+  "nested_limit": 1.0,
+  "start_confidence": 0.3,
+  "margin": 30,
+  "published": 1270,
+  "ours": 1354,
+  "missed": 52,
+  "extra": 136
+ },
+ {
+  "nested_limit": 1.0,
+  "start_confidence": 0.3,
+  "margin": 45,
+  "published": 1247,
+  "ours": 1290,
+  "missed": 59,
+  "extra": 102
+ },
+ {
+  "nested_limit": 1.0,
+  "start_confidence": 0.3,
+  "margin": 60,
+  "published": 1226,
+  "ours": 1244,
+  "missed": 66,
+  "extra": 84
+ },
+ {
+  "nested_limit": 1.0,
+  "start_confidence": 0.4,
+  "margin": 0,
+  "published": 1374,
+  "ours": 1852,
+  "missed": 49,
+  "extra": 527
+ },
+ {
+  "nested_limit": 1.0,
+  "start_confidence": 0.4,
+  "margin": 5,
+  "published": 1299,
+  "ours": 1447,
+  "missed": 49,
+  "extra": 197
+ },
+ {
+  "nested_limit": 1.0,
+  "start_confidence": 0.4,
+  "margin": 10,
+  "published": 1291,
+  "ours": 1396,
+  "missed": 51,
+  "extra": 156
+ },
+ {
+  "nested_limit": 1.0,
+  "start_confidence": 0.4,
+  "margin": 20,
+  "published": 1283,
+  "ours": 1346,
+  "missed": 53,
+  "extra": 116
+ },
+ {
+  "nested_limit": 1.0,
+  "start_confidence": 0.4,
+  "margin": 30,
+  "published": 1270,
+  "ours": 1320,
+  "missed": 57,
+  "extra": 107
+ },
+ {
+  "nested_limit": 1.0,
+  "start_confidence": 0.4,
+  "margin": 45,
+  "published": 1247,
+  "ours": 1267,
+  "missed": 64,
+  "extra": 84
+ },
+ {
+  "nested_limit": 1.0,
+  "start_confidence": 0.4,
+  "margin": 60,
+  "published": 1226,
+  "ours": 1237,
+  "missed": 67,
+  "extra": 78
+ },
+ {
+  "nested_limit": 1.0,
+  "start_confidence": 0.5,
+  "margin": 0,
+  "published": 1374,
+  "ours": 1774,
+  "missed": 67,
+  "extra": 467
+ },
+ {
+  "nested_limit": 1.0,
+  "start_confidence": 0.5,
+  "margin": 5,
+  "published": 1299,
+  "ours": 1386,
+  "missed": 67,
+  "extra": 154
+ },
+ {
+  "nested_limit": 1.0,
+  "start_confidence": 0.5,
+  "margin": 10,
+  "published": 1291,
+  "ours": 1344,
+  "missed": 69,
+  "extra": 122
+ },
+ {
+  "nested_limit": 1.0,
+  "start_confidence": 0.5,
+  "margin": 20,
+  "published": 1283,
+  "ours": 1301,
+  "missed": 73,
+  "extra": 91
+ },
+ {
+  "nested_limit": 1.0,
+  "start_confidence": 0.5,
+  "margin": 30,
+  "published": 1270,
+  "ours": 1281,
+  "missed": 76,
+  "extra": 87
+ },
+ {
+  "nested_limit": 1.0,
+  "start_confidence": 0.5,
+  "margin": 45,
+  "published": 1247,
+  "ours": 1243,
+  "missed": 80,
+  "extra": 76
+ },
+ {
+  "nested_limit": 1.0,
+  "start_confidence": 0.5,
+  "margin": 60,
+  "published": 1226,
+  "ours": 1211,
+  "missed": 84,
+  "extra": 69
+ },
+ {
+  "nested_limit": 0.7,
+  "start_confidence": 0.3,
+  "margin": 0,
+  "published": 1374,
+  "ours": 1993,
+  "missed": 48,
+  "extra": 667
+ },
+ {
+  "nested_limit": 0.7,
+  "start_confidence": 0.3,
+  "margin": 5,
+  "published": 1299,
+  "ours": 1566,
+  "missed": 49,
+  "extra": 316
+ },
+ {
+  "nested_limit": 0.7,
+  "start_confidence": 0.3,
+  "margin": 10,
+  "published": 1291,
+  "ours": 1465,
+  "missed": 53,
+  "extra": 227
+ },
+ {
+  "nested_limit": 0.7,
+  "start_confidence": 0.3,
+  "margin": 20,
+  "published": 1283,
+  "ours": 1254,
+  "missed": 60,
+  "extra": 31
+ },
+ {
+  "nested_limit": 0.7,
+  "start_confidence": 0.3,
+  "margin": 30,
+  "published": 1270,
+  "ours": 1232,
+  "missed": 64,
+  "extra": 26
+ },
+ {
+  "nested_limit": 0.7,
+  "start_confidence": 0.3,
+  "margin": 45,
+  "published": 1247,
+  "ours": 1195,
+  "missed": 69,
+  "extra": 17
+ },
+ {
+  "nested_limit": 0.7,
+  "start_confidence": 0.3,
+  "margin": 60,
+  "published": 1226,
+  "ours": 1165,
+  "missed": 74,
+  "extra": 13
+ },
+ {
+  "nested_limit": 0.7,
+  "start_confidence": 0.4,
+  "margin": 0,
+  "published": 1374,
+  "ours": 1897,
+  "missed": 51,
+  "extra": 574
+ },
+ {
+  "nested_limit": 0.7,
+  "start_confidence": 0.4,
+  "margin": 5,
+  "published": 1299,
+  "ours": 1456,
+  "missed": 53,
+  "extra": 210
+ },
+ {
+  "nested_limit": 0.7,
+  "start_confidence": 0.4,
+  "margin": 10,
+  "published": 1291,
+  "ours": 1353,
+  "missed": 56,
+  "extra": 118
+ },
+ {
+  "nested_limit": 0.7,
+  "start_confidence": 0.4,
+  "margin": 20,
+  "published": 1283,
+  "ours": 1249,
+  "missed": 61,
+  "extra": 27
+ },
+ {
+  "nested_limit": 0.7,
+  "start_confidence": 0.4,
+  "margin": 30,
+  "published": 1270,
+  "ours": 1233,
+  "missed": 64,
+  "extra": 27
+ },
+ {
+  "nested_limit": 0.7,
+  "start_confidence": 0.4,
+  "margin": 45,
+  "published": 1247,
+  "ours": 1198,
+  "missed": 67,
+  "extra": 18
+ },
+ {
+  "nested_limit": 0.7,
+  "start_confidence": 0.4,
+  "margin": 60,
+  "published": 1226,
+  "ours": 1166,
+  "missed": 73,
+  "extra": 13
+ },
+ {
+  "nested_limit": 0.7,
+  "start_confidence": 0.5,
+  "margin": 0,
+  "published": 1374,
+  "ours": 1835,
+  "missed": 69,
+  "extra": 530
+ },
+ {
+  "nested_limit": 0.7,
+  "start_confidence": 0.5,
+  "margin": 5,
+  "published": 1299,
+  "ours": 1423,
+  "missed": 71,
+  "extra": 195
+ },
+ {
+  "nested_limit": 0.7,
+  "start_confidence": 0.5,
+  "margin": 10,
+  "published": 1291,
+  "ours": 1328,
+  "missed": 74,
+  "extra": 111
+ },
+ {
+  "nested_limit": 0.7,
+  "start_confidence": 0.5,
+  "margin": 20,
+  "published": 1283,
+  "ours": 1227,
+  "missed": 78,
+  "extra": 22
+ },
+ {
+  "nested_limit": 0.7,
+  "start_confidence": 0.5,
+  "margin": 30,
+  "published": 1270,
+  "ours": 1211,
+  "missed": 80,
+  "extra": 21
+ },
+ {
+  "nested_limit": 0.7,
+  "start_confidence": 0.5,
+  "margin": 45,
+  "published": 1247,
+  "ours": 1179,
+  "missed": 82,
+  "extra": 14
+ },
+ {
+  "nested_limit": 0.7,
+  "start_confidence": 0.5,
+  "margin": 60,
+  "published": 1226,
+  "ours": 1149,
+  "missed": 88,
+  "extra": 11
+ }
+]

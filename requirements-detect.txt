@@ -1,0 +1,8 @@
+# For the detector and the tracker (Linux or WSL2, NVIDIA card). Install after requirements.txt.
+--extra-index-url https://download.pytorch.org/whl/cu130
+torch==2.11.0+cu130
+torchvision==0.26.0+cu130
+rfdetr==1.13.2
+supervision==0.34.1
+trackers==2.7.1
+av==19.1.0

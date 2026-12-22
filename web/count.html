@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Count by hand</title>
+<style>
+  :root { --ink: #1c2733; --soft: #5b6b7b; --line: #d8dfe6; --blue: #1c5fa8; --orange: #c25700; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 "Segoe UI", system-ui, sans-serif; color: var(--ink); background: #f4f6f8; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 14px; padding: 12px 14px; }
+  nav { display: flex; gap: 8px; flex-wrap: wrap; padding: 10px 14px 0; align-items: center; }
+  button { font: inherit; padding: 6px 11px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--blue); }
+  button:disabled { color: #9aa6b2; cursor: default; }
+  button.now { background: var(--blue); color: #fff; border-color: var(--blue); }
+  button.on { background: var(--orange); color: #fff; border-color: var(--orange); }
+  button:focus-visible, input:focus-visible { outline: 3px solid #8fbce8; }
+  .stage { position: relative; background: #000; line-height: 0; }
+  .stage video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+  #wait { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 20px; line-height: 1.4; text-align: center; background: #26323e; }
+  .bar { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; margin-top: 9px; }
+  input[type=range] { width: 100%; margin: 9px 0 0; }
+  aside { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  h2 { font-size: 16px; margin: 0 0 6px; }
+  h2:not(:first-child) { margin-top: 14px; }
+  ol, ul { margin: 0; padding-left: 19px; }
+  li { margin-bottom: 4px; }
+  #marks { list-style: none; padding: 0; max-height: 250px; overflow: auto; border-top: 1px solid var(--line); }
+  #marks li { display: flex; gap: 6px; align-items: center; margin: 0; padding: 3px 0; border-bottom: 1px solid var(--line); }
+  #marks .where { flex: 1; font-variant-numeric: tabular-nums; }
+  #marks button { padding: 1px 7px; font-size: 13px; }
+  kbd { font: 13px Consolas, monospace; background: #eef2f5; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }
+  .soft { color: var(--soft); }
+  #note { min-height: 22px; margin-top: 8px; font-weight: 600; }
+  #note.bad { color: #b3261e; }
+</style>
+</head>
+<body>
+<nav id="tasks"></nav>
+<main>
+  <section>
+    <div class="stage">
+      <video id="video" width="1280" height="720" muted playsinline preload="auto"></video>
+      <canvas id="view" width="1280" height="720"></canvas>
+      <div id="wait">Choose a line above. Start with practice.</div>
+    </div>
+    <input type="range" id="slider" min="0" value="0" aria-label="Position in the video">
+    <div class="bar">
+      <button id="back15">-15</button><button id="back1">-1</button>
+      <button id="play">Play</button>
+      <button id="next1">+1</button><button id="next15">+15</button>
+      <span class="soft">speed</span>
+      <button class="speed" data-speed="0.25">0.25</button>
+      <button class="speed" data-speed="0.5">0.5</button>
+      <button class="speed" data-speed="1">1</button>
+      <button class="speed" data-speed="2">2</button>
+      <span id="clock" class="soft"></span>
+    </div>
+    <div id="note" role="status"></div>
+  </section>
+  <aside>
+    <h2>The rule</h2>
+    <ol>
+      <li><b>Click on the line</b> at the moment the <b>middle</b> of a vehicle passes it, in the lane where it passes.</li>
+      <li>One click per vehicle: cars, vans, buses, trucks, motorcycles. Not bicycles, scooters or people.</li>
+      <li><b>Stopped on the line?</b> Rocking or creeping back does not count again. It counts once, when it has driven away and <b>left the line completely</b> on the far side.</li>
+      <li><b>First frame:</b> if the middle is already past the line, do not count it.</li>
+      <li><b>Last frame:</b> if any part still touches the line, do not count it. Remove the click.</li>
+      <li>Vehicles that pass beside the ends of the line do not count.</li>
+    </ol>
+    <h2>Keys</h2>
+    <ul>
+      <li><kbd>Space</kbd> play or pause</li>
+      <li><kbd>&larr;</kbd> <kbd>&rarr;</kbd> one frame, with <kbd>Shift</kbd> 15 frames</li>
+      <li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> speed 0.25, 0.5, 1, 2</li>
+      <li><kbd>M</kbd> last click is a motorcycle</li>
+      <li><kbd>D</kbd> last click went against the arrow</li>
+      <li><kbd>U</kbd> last click is unsure</li>
+      <li><kbd>Z</kbd> undo the last click</li>
+    </ul>
+    <h2>Your clicks: <span id="total">0</span></h2>
+    <ul id="marks"></ul>
+    <div class="bar"><button id="lock" disabled>Lock this clip</button></div>
+    <p class="soft" id="lockhelp">Locking needs both lines watched to the last frame. After that the count cannot be changed.</p>
+  </aside>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const video = $("video"), canvas = $("view"), pen = canvas.getContext("2d");
+let task = null, info = null, marks = [], added = [], frame = 0, seen = 0, seconds = 0;
+let speed = 0.5, lastAction = 0, target = null, saving = Promise.resolve();
+
+function say(text, bad = false) { $("note").textContent = text; $("note").className = bad ? "bad" : ""; }
+async function ask(path, body) {
+  const options = body === undefined ? {} :
+    { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
+  const reply = await fetch(path, options);
+  const data = await reply.json();
+  if (!reply.ok) throw new Error(data.error || "the tool did not answer");
+  return data;
+}
+
+async function showTasks() {
+  const tasks = await ask("/tasks");
+  const label = { free_1: "moving line", queue: "queue line" };
+  $("tasks").replaceChildren(...tasks.map((t) => {
+    const b = document.createElement("button");
+    const state = t.locked ? "locked" : !t.ready ? "not ready yet" : t.done ? "watched to the end" : "to do";
+    b.textContent = `${t.practice ? "Practice" : t.clip}, ${label[t.line]} (${t.practice ? "15 s" : state})`;
+    b.disabled = !t.ready;
+    b.className = task && task.clip === t.clip && task.line === t.line ? "now" : "";
+    b.onclick = () => open(t);
+    return b;
+  }));
+  const same = tasks.filter((t) => task && t.clip === task.clip);
+  $("lock").disabled = !same.length || task.practice || same.some((t) => t.locked || !t.done);
+}
+
+async function open(t) {
+  try {
+    video.pause();
+    await save();
+    task = t;
+    info = null;
+    $("wait").textContent = "Loading the video...";
+    $("wait").style.display = "flex";
+    const data = await ask(`/line/${t.clip}/${t.line}`);
+    const film = await (await fetch(`/video/${t.clip}/${t.line}`)).blob();
+    if (video.src) URL.revokeObjectURL(video.src);
+    video.src = URL.createObjectURL(film);
+    await new Promise((ok, no) => { video.onloadeddata = ok; video.onerror = () => no(new Error("The video cannot be played.")); });
+    info = data; marks = data.marks; added = []; seen = data.seen; seconds = data.seconds; target = null;
+    $("slider").max = info.frames - 1;
+    $("wait").style.display = "none";
+    say(info.locked ? "This clip is locked. You can look, but not change it."
+      : t.practice ? "Practice. Try everything. Nothing here is used in the project." : marks.length || seen ? "Continued where you stopped." : "");
+    list(); showTasks();
+    go(info.locked || seen >= info.frames - 1 ? 0 : seen);
+  } catch (e) { $("wait").textContent = e.message; }
+}
+
+// The video tells us which picture is really on screen. That number is used for a click.
+function show(n) {
+  frame = Math.min(Math.max(n, 0), info.frames - 1);
+  if (frame <= seen + 90) seen = Math.max(seen, frame);  // jumping ahead is not watching
+  draw();
+}
+function onPicture(_, data) {
+  if (info && !video.seeking) show(Math.round(data.mediaTime * info.fps));
+  video.requestVideoFrameCallback(onPicture);
+}
+video.requestVideoFrameCallback(onPicture);
+video.onseeked = () => {
+  if (!info) return;
+  if (target !== null) { const next = target; target = null; go(next); return; }
+  show(Math.floor(video.currentTime * info.fps));
+};
+
+function go(n) {
+  if (!info) return;
+  n = Math.min(Math.max(n, 0), info.frames - 1);
+  video.pause();
+  if (video.seeking) { target = n; return; }
+  video.currentTime = (n + 0.5) / info.fps;
+}
+function step(k) { go((target === null ? frame : target) + k); touch(); }
+function toggle() {
+  if (!info) return;
+  if (video.paused) { video.playbackRate = speed; video.play(); } else video.pause();
+  touch();
+}
+function setSpeed(s) {
+  speed = s; video.playbackRate = s;
+  document.querySelectorAll(".speed").forEach((b) => b.classList.toggle("now", Number(b.dataset.speed) === s));
+}
+video.onplay = video.onpause = () => { $("play").textContent = video.paused ? "Play" : "Pause"; if (video.paused) save(); };
+video.onended = () => { if (!info) return; const whole = seen >= info.frames - 90; show(info.frames - 1); if (whole) seen = info.frames - 1; save().then(showTasks); say("End of the video. Check the last frame: is a vehicle still on the line?"); };
+
+function draw() {
+  pen.clearRect(0, 0, canvas.width, canvas.height);
+  const [ax, ay] = info.a, [bx, by] = info.b, L = Math.hypot(bx - ax, by - ay);
+  const ux = (bx - ax) / L, uy = (by - ay) / L;
+  for (const [width, colour] of [[5, "rgba(0,0,0,0.55)"], [2, "#ff8a00"]]) {
+    pen.lineWidth = width; pen.strokeStyle = colour;
+    pen.beginPath(); pen.moveTo(ax, ay); pen.lineTo(bx, by); pen.stroke();
+  }
+  for (const [x, y] of [info.a, info.b]) { pen.beginPath(); pen.moveTo(x + uy * 9, y - ux * 9); pen.lineTo(x - uy * 9, y + ux * 9); pen.stroke(); }
+  // arrow beside the line: the normal driving direction
+  const sx = bx + ux * 26, sy = by + uy * 26, tx = sx - uy * 42, ty = sy + ux * 42;
+  pen.beginPath(); pen.moveTo(sx, sy); pen.lineTo(tx, ty);
+  pen.moveTo(tx, ty); pen.lineTo(tx + uy * 12 + ux * 8, ty - ux * 12 + uy * 8);
+  pen.moveTo(tx, ty); pen.lineTo(tx + uy * 12 - ux * 8, ty - ux * 12 - uy * 8); pen.stroke();
+  for (const m of marks) {
+    const age = frame - m.frame;
+    if (Math.abs(age) > 45) continue;
+    const x = ax + ux * m.along_px, y = ay + uy * m.along_px;
+    pen.fillStyle = age === 0 ? "#00d0ff" : "rgba(0,208,255,0.45)";
+    pen.beginPath(); pen.arc(x, y, 7, 0, 7); pen.fill();
+  }
+  $("slider").value = frame;
+  $("clock").textContent = `frame ${frame} of ${info.frames - 1}, ${(frame / info.fps).toFixed(1)} s, watched to ${(seen / info.fps).toFixed(0)} s`;
+}
+
+function list() {
+  $("total").textContent = marks.length;
+  const ordered = [...marks].sort((p, q) => p.frame - q.frame);
+  $("marks").replaceChildren(...ordered.map((m) => {
+    const li = document.createElement("li"), where = document.createElement("span");
+    where.className = "where"; where.textContent = `${(m.frame / info.fps).toFixed(1)} s`;
+    const flag = (key, text, on, flip) => {
+      const b = document.createElement("button");
+      b.textContent = text; b.title = key; b.className = on ? "on" : ""; b.disabled = info.locked;
+      b.onclick = () => { flip(); changed(); };
+      return b;
+    };
+    const see = document.createElement("button");
+    see.textContent = "go"; see.title = "show this moment"; see.onclick = () => go(m.frame);
+    li.append(where, see,
+      flag("motorcycle", "moto", m.motorcycle, () => { m.motorcycle = !m.motorcycle; }),
+      flag("against the arrow", "back", m.direction < 0, () => { m.direction = -m.direction; }),
+      flag("unsure", "?", m.unsure, () => { m.unsure = !m.unsure; }),
+      flag("remove", "x", false, () => { marks = marks.filter((o) => o !== m); added = added.filter((o) => o !== m); }));
+    return li;
+  }));
+}
+function changed() { list(); draw(); touch(); save(); }
+function save() {
+  if (!task || !info || info.locked) return Promise.resolve();
+  const path = `/save/${task.clip}/${task.line}`, body = { marks, seen, seconds };
+  saving = saving.then(() => ask(path, body)).catch((e) => say(`NOT SAVED: ${e.message}. Is the tool still running?`, true));
+  return saving;
+}
+
+canvas.onclick = (e) => {
+  if (!info || info.locked) return;
+  const box = canvas.getBoundingClientRect();
+  const x = (e.clientX - box.left) * canvas.width / box.width, y = (e.clientY - box.top) * canvas.height / box.height;
+  const [ax, ay] = info.a, [bx, by] = info.b, L = Math.hypot(bx - ax, by - ay);
+  const along = ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / L;
+  const away = Math.abs((bx - ax) * (y - ay) - (by - ay) * (x - ax)) / L;
+  if (away > 40 || along < -12 || along > L + 12) { say("Click closer to the orange line."); return; }
+  const m = { frame, along_px: Math.min(Math.max(along, 0), L), direction: 1, motorcycle: false, unsure: false };
+  marks.push(m); added.push(m);
+  say(`Counted at ${(frame / info.fps).toFixed(1)} s.`); changed();
+};
+function last(change, text) {
+  if (!info || info.locked) return;
+  const m = added.at(-1);
+  if (!m) { say("No click yet in this session. Use the buttons in the list."); return; }
+  change(m); say(text(m)); changed();
+}
+function undo() {
+  if (!info || info.locked) return;
+  const m = added.pop();
+  if (!m) { say("Nothing to undo in this session. Use x in the list."); return; }
+  marks = marks.filter((o) => o !== m); say(`Removed the click at ${(m.frame / info.fps).toFixed(1)} s.`); changed();
+}
+const keys = {
+  " ": toggle, m: () => last((m) => { m.motorcycle = !m.motorcycle; }, (m) => m.motorcycle ? "Motorcycle." : "Not a motorcycle."),
+  d: () => last((m) => { m.direction = -m.direction; }, (m) => m.direction < 0 ? "Against the arrow." : "With the arrow."),
+  u: () => last((m) => { m.unsure = !m.unsure; }, (m) => m.unsure ? "Marked as unsure." : "Marked as sure."),
+  z: undo, 1: () => setSpeed(0.25), 2: () => setSpeed(0.5), 3: () => setSpeed(1), 4: () => setSpeed(2),
+};
+document.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowLeft" || e.key === "ArrowRight") { step((e.key === "ArrowLeft" ? -1 : 1) * (e.shiftKey ? 15 : 1)); e.preventDefault(); return; }
+  const act = !e.ctrlKey && !e.metaKey && !e.repeat && keys[e.key.toLowerCase()];
+  if (act) { act(); e.preventDefault(); }
+});
+document.addEventListener("click", (e) => { if (e.target.tagName === "BUTTON") e.target.blur(); });
+$("play").onclick = toggle;
+$("back15").onclick = () => step(-15); $("back1").onclick = () => step(-1);
+$("next1").onclick = () => step(1); $("next15").onclick = () => step(15);
+$("slider").oninput = (e) => { go(Number(e.target.value)); touch(); };
+$("slider").onchange = (e) => e.target.blur();
+document.querySelectorAll(".speed").forEach((b) => { b.onclick = () => setSpeed(Number(b.dataset.speed)); });
+$("lock").onclick = async () => {
+  if (!confirm(`Lock ${task.clip}? Both lines are saved and cannot be changed after this.`)) return;
+  try {
+    await save();
+    const done = await ask(`/lock/${task.clip}`, {});
+    info.locked = true; list(); await showTasks();
+    say(`Locked. Fingerprint ${done.sha256.slice(0, 12)}. Thank you.`);
+  } catch (e) { say(e.message, true); }
+};
+// time spent, for the report: a second counts if something happened in the last 20 seconds
+function touch() { lastAction = Date.now(); }
+setInterval(() => { if (info && !info.locked && (!video.paused || Date.now() - lastAction < 20000)) seconds += 1; }, 1000);
+setInterval(() => { if (info && !video.paused) save(); }, 5000);
+setSpeed(0.5);
+showTasks().catch((e) => { $("wait").textContent = e.message; });
+</script>
+</body>
+</html>

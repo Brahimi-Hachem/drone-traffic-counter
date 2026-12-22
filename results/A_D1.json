@@ -1,0 +1,214 @@
+{
+ "clip": "A_D1",
+ "role": "test",
+ "scored_at": "2026-12-22 19:47:17",
+ "published_paths": {
+  "free_1, margin 0": {
+   "truth": 8,
+   "missed": 0,
+   "extra": 0,
+   "counted": 8,
+   "motorcycles": 0,
+   "motorcycles_missed": 0,
+   "problems": []
+  },
+  "free_1, margin 45": {
+   "truth": 8,
+   "missed": 0,
+   "extra": 0,
+   "counted": 8,
+   "motorcycles": 0,
+   "motorcycles_missed": 0,
+   "problems": []
+  },
+  "free_2, margin 0": {
+   "truth": 27,
+   "missed": 0,
+   "extra": 4,
+   "counted": 31,
+   "motorcycles": 0,
+   "motorcycles_missed": 0,
+   "problems": [
+    {
+     "kind": "extra",
+     "frame": 462,
+     "along_px": 59,
+     "direction": -1,
+     "motorcycle": false,
+     "cause": "detector",
+     "why": "for a while the box covers only a part of the vehicle"
+    },
+    {
+     "kind": "extra",
+     "frame": 465,
+     "along_px": 60,
+     "direction": 1,
+     "motorcycle": false,
+     "cause": "line rule",
+     "why": "one path was counted twice"
+    },
+    {
+     "kind": "extra",
+     "frame": 468,
+     "along_px": 61,
+     "direction": -1,
+     "motorcycle": false,
+     "cause": "detector",
+     "why": "for a while the box covers only a part of the vehicle"
+    },
+    {
+     "kind": "extra",
+     "frame": 469,
+     "along_px": 62,
+     "direction": 1,
+     "motorcycle": false,
+     "cause": "line rule",
+     "why": "one path was counted twice"
+    }
+   ]
+  },
+  "free_2, margin 45": {
+   "truth": 27,
+   "missed": 0,
+   "extra": 0,
+   "counted": 27,
+   "motorcycles": 0,
+   "motorcycles_missed": 0,
+   "problems": []
+  },
+  "queue, margin 0": {
+   "truth": 15,
+   "missed": 0,
+   "extra": 0,
+   "counted": 15,
+   "motorcycles": 0,
+   "motorcycles_missed": 0,
+   "problems": []
+  },
+  "queue, margin 45": {
+   "truth": 15,
+   "missed": 0,
+   "extra": 0,
+   "counted": 15,
+   "motorcycles": 0,
+   "motorcycles_missed": 0,
+   "problems": []
+  }
+ },
+ "human": {
+  "free_1, margin 0": {
+   "truth": 8,
+   "missed": 0,
+   "extra": 0,
+   "counted": 8,
+   "motorcycles": 0,
+   "motorcycles_missed": 0,
+   "problems": []
+  },
+  "free_1, margin 45": {
+   "truth": 8,
+   "missed": 0,
+   "extra": 0,
+   "counted": 8,
+   "motorcycles": 0,
+   "motorcycles_missed": 0,
+   "problems": []
+  },
+  "queue, margin 0": {
+   "truth": 16,
+   "missed": 1,
+   "extra": 0,
+   "counted": 15,
+   "motorcycles": 0,
+   "motorcycles_missed": 0,
+   "problems": [
+    {
+     "kind": "missed",
+     "frame": 0,
+     "along_px": 208,
+     "direction": 1,
+     "motorcycle": false,
+     "cause": "tracker",
+     "why": "good boxes, but no path follows the vehicle over the line"
+    }
+   ]
+  },
+  "queue, margin 45": {
+   "truth": 16,
+   "missed": 1,
+   "extra": 0,
+   "counted": 15,
+   "motorcycles": 0,
+   "motorcycles_missed": 0,
+   "problems": [
+    {
+     "kind": "missed",
+     "frame": 0,
+     "along_px": 208,
+     "direction": 1,
+     "motorcycle": false,
+     "cause": "tracker",
+     "why": "good boxes, but no path follows the vehicle over the line"
+    }
+   ]
+  }
+ },
+ "published_paths_against_human": {
+  "free_1, margin 0": {
+   "truth": 8,
+   "missed": 0,
+   "extra": 0,
+   "counted": 8,
+   "motorcycles": 0,
+   "motorcycles_missed": 0,
+   "problems": []
+  },
+  "free_1, margin 45": {
+   "truth": 8,
+   "missed": 0,
+   "extra": 0,
+   "counted": 8,
+   "motorcycles": 0,
+   "motorcycles_missed": 0,
+   "problems": []
+  },
+  "queue, margin 0": {
+   "truth": 16,
+   "missed": 1,
+   "extra": 0,
+   "counted": 15,
+   "motorcycles": 0,
+   "motorcycles_missed": 0,
+   "problems": [
+    {
+     "kind": "missed",
+     "frame": 0,
+     "along_px": 208,
+     "direction": 1,
+     "motorcycle": false,
+     "cause": null,
+     "why": null
+    }
+   ]
+  },
+  "queue, margin 45": {
+   "truth": 16,
+   "missed": 1,
+   "extra": 0,
+   "counted": 15,
+   "motorcycles": 0,
+   "motorcycles_missed": 0,
+   "problems": [
+    {
+     "kind": "missed",
+     "frame": 0,
+     "along_px": 208,
+     "direction": 1,
+     "motorcycle": false,
+     "cause": null,
+     "why": null
+    }
+   ]
+  }
+ }
+}

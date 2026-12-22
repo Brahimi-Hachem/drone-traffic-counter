@@ -1,0 +1,7 @@
+{
+  "nested_limit": 0.7,
+  "lowest_confidence": 0.15,
+  "start_confidence": 0.4,
+  "lost_frames": 30,
+  "margin": 45
+}

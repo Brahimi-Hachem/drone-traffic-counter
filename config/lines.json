@@ -1,0 +1,94 @@
+{
+  "B_D1": {
+    "why": {
+      "free_1": "west exit, visible for 740 half-size pixels, line at 370",
+      "free_2": "east exit, visible for 720 half-size pixels, line at 1560",
+      "queue": "north approach, about 22 standing vehicles in the median image (south about 18)"
+    },
+    "lines": {
+      "free_1": [
+        [740, 795], [740, 992]
+      ],
+      "free_2": [
+        [3120, 1282], [3120, 1048]
+      ],
+      "queue": [
+        [1940, 104], [2288, 251]
+      ]
+    },
+    "road": [
+      [
+        [0, 810], [1400, 810], [1560, 680], [1740, 540], [1920, 0], [2660, 0], [2530, 320], [2540, 520], [2700, 740], [2900, 810], [3840, 790], [3840, 1230], [2480, 1270], [2260, 1480], [2220, 2160], [1580, 2160], [1580, 1600], [1480, 1380], [1280, 1290], [0, 1310]
+      ]
+    ]
+  },
+  "C_D1": {
+    "why": {
+      "free_1": "east exit, visible for 795 half-size pixels, middle at 1512. Parked cars stand there, so the line moved away from the junction to 1560",
+      "free_2": "west exit, visible for 735 half-size pixels, line at 367",
+      "queue": "west approach, about 24 standing vehicles in the median image (no other arm has more than 3)"
+    },
+    "lines": {
+      "free_1": [
+        [3120, 1208], [3120, 976]
+      ],
+      "free_2": [
+        [735, 742], [735, 918]
+      ],
+      "queue": [
+        [1052, 1206], [1052, 918]
+      ]
+    },
+    "road": [
+      [
+        [0, 735], [3000, 735], [3500, 680], [3840, 672], [3840, 1215], [2400, 1215], [2200, 1270], [2090, 1390], [2010, 1600], [2010, 2160], [1590, 2160], [1580, 1560], [1500, 1410], [1400, 1300], [1240, 1220], [0, 1215]
+      ]
+    ]
+  },
+  "A_D1": {
+    "why": {
+      "free_1": "west exit, visible for about 500 half-size pixels along the road, line in the middle",
+      "free_2": "east exit, visible for about 450 half-size pixels, line in the middle",
+      "queue": "south approach, about 15 standing vehicles in the median image (north and west about 8). A road sign covers the spot 20 m behind the stop line and the picture ends right after it, so the line moved toward the junction, to 17 m"
+    },
+    "lines": {
+      "free_1": [
+        [530, 629], [467, 848]
+      ],
+      "free_2": [
+        [3419, 1100], [3353, 870]
+      ],
+      "queue": [
+        [2456, 2087], [2091, 2047]
+      ]
+    },
+    "road": [
+      [
+        [0, 510], [500, 620], [960, 744], [1180, 756], [1310, 620], [1360, 540], [1390, 0], [1770, 0], [1770, 300], [1810, 500], [1880, 600], [2080, 650], [2320, 540], [2380, 300], [2480, 0], [2790, 0], [2720, 300], [2700, 460], [2800, 600], [3000, 660], [3840, 424], [3840, 1020], [3000, 1250], [2600, 1320], [2520, 1520], [2480, 1760], [2460, 2160], [2070, 2160], [2110, 1760], [2040, 1600], [1800, 1470], [1600, 1600], [1540, 1760], [1490, 2160], [1190, 2160], [1240, 1760], [1240, 1520], [1060, 1400], [880, 1380], [0, 1130]
+      ]
+    ]
+  },
+  "M_D8": {
+    "why": {
+      "free_1": "east exit, visible for about 660 half-size pixels, line at 1590",
+      "free_2": "west exit, visible for about 600 half-size pixels, line at 320, right-turn lane included",
+      "queue": "north approach, about 13 standing vehicles in the median image (south about 9)"
+    },
+    "lines": {
+      "free_1": [
+        [3180, 1588], [3180, 1362]
+      ],
+      "free_2": [
+        [640, 630], [640, 876]
+      ],
+      "queue": [
+        [1224, 176], [1426, 98]
+      ]
+    },
+    "road": [
+      [
+        [1090, 0], [1080, 200], [1000, 400], [840, 540], [660, 616], [0, 636], [0, 874], [660, 874], [1280, 930], [1480, 1030], [1580, 1180], [1500, 1280], [1360, 1350], [1000, 1360], [800, 1430], [600, 1490], [0, 1436], [0, 1736], [660, 1730], [860, 1776], [1580, 1776], [1740, 1800], [2000, 2020], [2080, 2160], [2660, 2160], [2690, 1960], [2800, 1760], [3000, 1616], [3180, 1594], [3840, 1594], [3840, 1356], [2960, 1376], [2500, 1420], [2300, 1380], [2190, 1280], [2260, 1200], [2400, 1130], [2880, 1080], [3840, 1070], [3840, 840], [3100, 824], [2220, 796], [2000, 700], [1860, 520], [1800, 380], [1640, 0]
+      ]
+    ]
+  }
+}

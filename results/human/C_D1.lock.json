@@ -1,0 +1,13 @@
+{
+ "clip": "C_D1",
+ "locked_at": "2026-12-22 19:46:26",
+ "sha256": "a2278f904ae9ec5cae305483304e8b9ceffb9f6d499a245106c941718a7a4006",
+ "video_sha256": {
+  "free_1": "e47740397ec2a1ae22da62a8ae5e71483def567871da7bbdc73711083470022c",
+  "queue": "9308e199cf3ae0759f571533a710f813f3e6dfcfa181f46ceca7f2d129f47af6"
+ },
+ "minutes": {
+  "free_1": 8.1,
+  "queue": 4.7
+ }
+}

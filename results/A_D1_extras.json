@@ -1,0 +1,27 @@
+{
+ "clip": "A_D1",
+ "speed": {
+  "vehicles": 102,
+  "moments": 37259,
+  "mean_kmh": 0.09,
+  "median_abs_kmh": 0.56,
+  "p95_abs_kmh": 2.48
+ },
+ "without_ai": {
+  "free_1": {
+   "published": 8,
+   "missed": 1,
+   "extra": 0
+  },
+  "free_2": {
+   "published": 27,
+   "missed": 6,
+   "extra": 0
+  },
+  "queue": {
+   "published": 15,
+   "missed": 3,
+   "extra": 2
+  }
+ }
+}

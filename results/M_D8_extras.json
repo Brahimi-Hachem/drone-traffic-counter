@@ -1,0 +1,27 @@
+{
+ "clip": "M_D8",
+ "speed": {
+  "vehicles": 108,
+  "moments": 26577,
+  "mean_kmh": -0.19,
+  "median_abs_kmh": 0.29,
+  "p95_abs_kmh": 2.68
+ },
+ "without_ai": {
+  "free_1": {
+   "published": 6,
+   "missed": 0,
+   "extra": 0
+  },
+  "free_2": {
+   "published": 15,
+   "missed": 2,
+   "extra": 0
+  },
+  "queue": {
+   "published": 3,
+   "missed": 3,
+   "extra": 0
+  }
+ }
+}
